@@ -418,8 +418,8 @@
   },
   "sickn33/agentic-awesome-skills": {
    "skills": 3978,
-   "with_errors": 106,
-   "with_any_finding": 2932,
+   "with_errors": 92,
+   "with_any_finding": 2923,
    "by_rule": {
     "SB001": {
      "skills": 0,
@@ -452,8 +452,8 @@
      "what": "description too short to tell skills apart (under 40 characters)"
     },
     "SB007": {
-     "skills": 105,
-     "share": 0.0264,
+     "skills": 91,
+     "share": 0.0229,
      "what": "links to a file that isn't in the skill"
     },
     "SB008": {
