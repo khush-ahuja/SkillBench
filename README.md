@@ -16,8 +16,8 @@ Checked on 27 Dec 2026, each distinct `SKILL.md` counted once:
 
 | Collection | Skills | No "when to use" in the description | Over ~5,000 tokens | Links to missing files |
 |---|---|---|---|---|
-| [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills) (`skills/`) | 3,978 | **2,840 (71%)** | 151 (4%) | 115 (3%) |
-| [google/skills](https://github.com/google/skills) | 244 | 8 (3%) | **52 (21%)** | 4 |
+| [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills) (`skills/`) | 3,978 | **2,840 (71%)** | 151 (4%) | 105 (3%) |
+| [google/skills](https://github.com/google/skills) | 244 | 8 (3%) | **52 (21%)** | 0 |
 | [mattpocock/skills](https://github.com/mattpocock/skills) | 39 | **24 (62%)** | 0 | 1 |
 | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | 26 | 0 | 2 | 0 |
 | [anthropics/skills](https://github.com/anthropics/skills) | 19 | 2 | 3 | 0 |
@@ -25,7 +25,7 @@ Checked on 27 Dec 2026, each distinct `SKILL.md` counted once:
 
 - **Most skills don't say when to use them.** An agent decides whether to load a skill from its name and description alone. The [specification](https://agentskills.io/specification) asks descriptions to cover both what the skill does and when to use it. In the largest collection, 71% describe only what.
 - **Packaging inflates counts.** The largest repository ships 12,555 `SKILL.md` files, but its `skills/` folder holds 3,978 distinct ones; the rest are copies bundled as plugins. The checker counts byte-identical files once, so a copy isn't reported as a name clash.
-- **How far to trust each rule:** a hand check of 25 random "no when" flags found all 25 correct. A hand check of 25 random missing-file flags found about 20 real: the rest are files the skill refers to loosely, such as a path in a command the user runs in their own project.
+- **How far to trust each rule:** a hand check of 25 random "no when" flags found all 25 correct. A hand check of 25 random missing-file flags found about 20 real: the rest are files the skill refers to loosely, such as a path in a command the user runs in their own project. Version 0.1.1 stops flagging files that the text says belong to another skill ("load the x skill and run its `scripts/y.py`"); that removed all 4 flags in google/skills and 10 in the largest collection.
 
 The full output is in [`results/check_corpus.json`](results/check_corpus.json).
 
