@@ -95,3 +95,20 @@ def test_files_of_another_skill_are_not_missing(make):
     d = make("caller", "name: caller\ndescription: Calls other skills. Use when testing cross-skill links.", body)
     found = [f.message for f in check_skill(load_skill(d / "SKILL.md")) if f.rule == "SB007"]
     assert found == ["references/own.md"]
+
+
+def test_folders_the_skill_says_it_does_not_ship(make):
+    body = ("This catalog tree contains only this file: all `reference/` paths below are upstream "
+            "prerequisites, not bundled playbooks.\n\nRead reference/python-patterns.md and see [x](scripts/run.py).\n")
+    d = make("lean", "name: lean\ndescription: Ships one file. Use when testing unbundled references.", body)
+    found = [f.message for f in check_skill(load_skill(d / "SKILL.md")) if f.rule == "SB007"]
+    assert found == ["scripts/run.py"]
+
+
+def test_other_ways_of_saying_not_bundled(make):
+    for note in ("The `reference/*` guides named above are not bundled.",
+                 "Inspect the upstream `reference/<language>-patterns.md`; "
+                 "the reference files listed below are not bundled."):
+        d = make(f"n{abs(hash(note))}", "name: x\ndescription: Ships one file. Use when testing unbundled references.",
+                 note + "\n\nSee reference/playbook.md.\n")
+        assert [f.rule for f in check_skill(load_skill(d / "SKILL.md")) if f.rule == "SB007"] == []
