@@ -22,7 +22,7 @@ WHEN = re.compile(r"\b(use (this|it|the skill)? ?(when|whenever|if|before|after|
 LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 # bare paths such as scripts/extract.py or references/api.md in prose or code
 BARE = re.compile(r"(?<![\w/.-])((?:scripts|references|assets|templates|resources|examples|reference)/[\w./-]+\.\w+)")
-FENCE = re.compile(r"```.*?```", re.S)
+FENCE = re.compile(r"(```|~~~).*?\1", re.S)
 ABSOLUTE = re.compile(r"(?:/Users/[\w.-]+|/home/[\w.-]+|[A-Z]:\\\\Users)")
 
 MAX_LINES = 500          # the spec's recommendation for SKILL.md
@@ -64,8 +64,9 @@ def _f(rule: str, skill: Skill, message: str) -> Finding:
 
 def _local_refs(body: str) -> set[str]:
     refs = set()
-    prose = FENCE.sub("", LINK.sub("", body))  # paths in code samples are about the user's project
-    for target in LINK.findall(body) + BARE.findall(prose):
+    text = FENCE.sub("", body)  # paths and links in code samples are about the user's project
+    prose = LINK.sub("", text)
+    for target in LINK.findall(text) + BARE.findall(prose):
         target = target.split("#")[0].strip("<>")
         if not target or re.match(r"^[a-z][a-z0-9+.-]*:", target, re.I) or target.startswith(("/", "~")):
             continue  # URLs, mail links, anchors and absolute paths are not files inside the skill
