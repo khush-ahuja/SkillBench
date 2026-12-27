@@ -1,0 +1,489 @@
+{
+ "date": "2026-12-27",
+ "skillbench": "0.1.0",
+ "collections": {
+  "anthropics/skills": {
+   "commit": "719bc4d",
+   "skills": 19,
+   "with_errors": 1,
+   "with_any_finding": 5,
+   "by_rule": {
+    "SB001": {
+     "skills": 0,
+     "share": 0.0,
+     "what": "frontmatter missing or unreadable"
+    },
+    "SB002": {
+     "skills": 0,
+     "share": 0.0,
+     "what": "name breaks the spec (lowercase letters, digits, single hyphens, at most 64 characters)"
+    },
+    "SB003": {
+     "skills": 0,
+     "share": 0.0,
+     "what": "name doesn't match the skill's folder"
+    },
+    "SB004": {
+     "skills": 1,
+     "share": 0.0526,
+     "what": "description missing, or longer than 1024 characters"
+    },
+    "SB005": {
+     "skills": 2,
+     "share": 0.1053,
+     "what": "description doesn't say when to use the skill"
+    },
+    "SB006": {
+     "skills": 0,
+     "share": 0.0,
+     "what": "description too short to tell skills apart (under 40 characters)"
+    },
+    "SB007": {
+     "skills": 0,
+     "share": 0.0,
+     "what": "links to a file that isn't in the skill"
+    },
+    "SB008": {
+     "skills": 1,
+     "share": 0.0526,
+     "what": "SKILL.md longer than 500 lines"
+    },
+    "SB009": {
+     "skills": 3,
+     "share": 0.1579,
+     "what": "body longer than about 5000 tokens"
+    },
+    "SB010": {
+     "skills": 0,
+     "share": 0.0,
+     "what": "contains an absolute path from someone's computer"
+    },
+    "SB011": {
+     "skills": 0,
+     "share": 0.0,
+     "what": "description nearly the same as another skill's in this collection"
+    },
+    "SB012": {
+     "skills": 0,
+     "share": 0.0,
+     "what": "two skills in this collection have the same name"
+    }
+   },
+   "body_tokens_median": 2173
+  },
+  "google/skills": {
+   "commit": "d2539b3",
+   "skills": 244,
+   "with_errors": 4,
+   "with_any_finding": 64,
+   "by_rule": {
+    "SB001": {
+     "skills": 0,
+     "share": 0.0,
+     "what": "frontmatter missing or unreadable"
+    },
+    "SB002": {
+     "skills": 0,
+     "share": 0.0,
+     "what": "name breaks the spec (lowercase letters, digits, single hyphens, at most 64 characters)"
+    },
+    "SB003": {
+     "skills": 0,
+     "share": 0.0,
+     "what": "name doesn't match the skill's folder"
+    },
+    "SB004": {
+     "skills": 0,
+     "share": 0.0,
+     "what": "description missing, or longer than 1024 characters"
+    },
+    "SB005": {
+     "skills": 8,
+     "share": 0.0328,
+     "what": "description doesn't say when to use the skill"
+    },
+    "SB006": {
+     "skills": 0,
+     "share": 0.0,
+     "what": "description too short to tell skills apart (under 40 characters)"
+    },
+    "SB007": {
+     "skills": 4,
+     "share": 0.0164,
+     "what": "links to a file that isn't in the skill"
+    },
+    "SB008": {
+     "skills": 3,
+     "share": 0.0123,
+     "what": "SKILL.md longer than 500 lines"
+    },
+    "SB009": {
+     "skills": 52,
+     "share": 0.2131,
+     "what": "body longer than about 5000 tokens"
+    },
+    "SB010": {
+     "skills": 1,
+     "share": 0.0041,
+     "what": "contains an absolute path from someone's computer"
+    },
+    "SB011": {
+     "skills": 1,
+     "share": 0.0041,
+     "what": "description nearly the same as another skill's in this collection"
+    },
+    "SB012": {
+     "skills": 0,
+     "share": 0.0,
+     "what": "two skills in this collection have the same name"
+    }
+   },
+   "body_tokens_median": 3453
+  },
+  "mattpocock/skills": {
+   "commit": "688f28b",
+   "skills": 39,
+   "with_errors": 1,
+   "with_any_finding": 25,
+   "by_rule": {
+    "SB001": {
+     "skills": 0,
+     "share": 0.0,
+     "what": "frontmatter missing or unreadable"
+    },
+    "SB002": {
+     "skills": 0,
+     "share": 0.0,
+     "what": "name breaks the spec (lowercase letters, digits, single hyphens, at most 64 characters)"
+    },
+    "SB003": {
+     "skills": 0,
+     "share": 0.0,
+     "what": "name doesn't match the skill's folder"
+    },
+    "SB004": {
+     "skills": 0,
+     "share": 0.0,
+     "what": "description missing, or longer than 1024 characters"
+    },
+    "SB005": {
+     "skills": 24,
+     "share": 0.6154,
+     "what": "description doesn't say when to use the skill"
+    },
+    "SB006": {
+     "skills": 1,
+     "share": 0.0256,
+     "what": "description too short to tell skills apart (under 40 characters)"
+    },
+    "SB007": {
+     "skills": 1,
+     "share": 0.0256,
+     "what": "links to a file that isn't in the skill"
+    },
+    "SB008": {
+     "skills": 0,
+     "share": 0.0,
+     "what": "SKILL.md longer than 500 lines"
+    },
+    "SB009": {
+     "skills": 0,
+     "share": 0.0,
+     "what": "body longer than about 5000 tokens"
+    },
+    "SB010": {
+     "skills": 0,
+     "share": 0.0,
+     "what": "contains an absolute path from someone's computer"
+    },
+    "SB011": {
+     "skills": 0,
+     "share": 0.0,
+     "what": "description nearly the same as another skill's in this collection"
+    },
+    "SB012": {
+     "skills": 0,
+     "share": 0.0,
+     "what": "two skills in this collection have the same name"
+    }
+   },
+   "body_tokens_median": 941
+  },
+  "obra/superpowers": {
+   "commit": "522986d",
+   "skills": 15,
+   "with_errors": 1,
+   "with_any_finding": 1,
+   "by_rule": {
+    "SB001": {
+     "skills": 0,
+     "share": 0.0,
+     "what": "frontmatter missing or unreadable"
+    },
+    "SB002": {
+     "skills": 0,
+     "share": 0.0,
+     "what": "name breaks the spec (lowercase letters, digits, single hyphens, at most 64 characters)"
+    },
+    "SB003": {
+     "skills": 0,
+     "share": 0.0,
+     "what": "name doesn't match the skill's folder"
+    },
+    "SB004": {
+     "skills": 0,
+     "share": 0.0,
+     "what": "description missing, or longer than 1024 characters"
+    },
+    "SB005": {
+     "skills": 0,
+     "share": 0.0,
+     "what": "description doesn't say when to use the skill"
+    },
+    "SB006": {
+     "skills": 0,
+     "share": 0.0,
+     "what": "description too short to tell skills apart (under 40 characters)"
+    },
+    "SB007": {
+     "skills": 1,
+     "share": 0.0667,
+     "what": "links to a file that isn't in the skill"
+    },
+    "SB008": {
+     "skills": 0,
+     "share": 0.0,
+     "what": "SKILL.md longer than 500 lines"
+    },
+    "SB009": {
+     "skills": 0,
+     "share": 0.0,
+     "what": "body longer than about 5000 tokens"
+    },
+    "SB010": {
+     "skills": 0,
+     "share": 0.0,
+     "what": "contains an absolute path from someone's computer"
+    },
+    "SB011": {
+     "skills": 0,
+     "share": 0.0,
+     "what": "description nearly the same as another skill's in this collection"
+    },
+    "SB012": {
+     "skills": 0,
+     "share": 0.0,
+     "what": "two skills in this collection have the same name"
+    }
+   },
+   "body_tokens_median": 2342
+  },
+  "addyosmani/agent-skills": {
+   "commit": "702dac3",
+   "skills": 26,
+   "with_errors": 0,
+   "with_any_finding": 2,
+   "by_rule": {
+    "SB001": {
+     "skills": 0,
+     "share": 0.0,
+     "what": "frontmatter missing or unreadable"
+    },
+    "SB002": {
+     "skills": 0,
+     "share": 0.0,
+     "what": "name breaks the spec (lowercase letters, digits, single hyphens, at most 64 characters)"
+    },
+    "SB003": {
+     "skills": 0,
+     "share": 0.0,
+     "what": "name doesn't match the skill's folder"
+    },
+    "SB004": {
+     "skills": 0,
+     "share": 0.0,
+     "what": "description missing, or longer than 1024 characters"
+    },
+    "SB005": {
+     "skills": 0,
+     "share": 0.0,
+     "what": "description doesn't say when to use the skill"
+    },
+    "SB006": {
+     "skills": 0,
+     "share": 0.0,
+     "what": "description too short to tell skills apart (under 40 characters)"
+    },
+    "SB007": {
+     "skills": 0,
+     "share": 0.0,
+     "what": "links to a file that isn't in the skill"
+    },
+    "SB008": {
+     "skills": 0,
+     "share": 0.0,
+     "what": "SKILL.md longer than 500 lines"
+    },
+    "SB009": {
+     "skills": 2,
+     "share": 0.0769,
+     "what": "body longer than about 5000 tokens"
+    },
+    "SB010": {
+     "skills": 0,
+     "share": 0.0,
+     "what": "contains an absolute path from someone's computer"
+    },
+    "SB011": {
+     "skills": 0,
+     "share": 0.0,
+     "what": "description nearly the same as another skill's in this collection"
+    },
+    "SB012": {
+     "skills": 0,
+     "share": 0.0,
+     "what": "two skills in this collection have the same name"
+    }
+   },
+   "body_tokens_median": 3380
+  },
+  "google-gemini/gemini-skills": {
+   "commit": "f4f25e3",
+   "skills": 6,
+   "with_errors": 0,
+   "with_any_finding": 4,
+   "by_rule": {
+    "SB001": {
+     "skills": 0,
+     "share": 0.0,
+     "what": "frontmatter missing or unreadable"
+    },
+    "SB002": {
+     "skills": 0,
+     "share": 0.0,
+     "what": "name breaks the spec (lowercase letters, digits, single hyphens, at most 64 characters)"
+    },
+    "SB003": {
+     "skills": 0,
+     "share": 0.0,
+     "what": "name doesn't match the skill's folder"
+    },
+    "SB004": {
+     "skills": 0,
+     "share": 0.0,
+     "what": "description missing, or longer than 1024 characters"
+    },
+    "SB005": {
+     "skills": 1,
+     "share": 0.1667,
+     "what": "description doesn't say when to use the skill"
+    },
+    "SB006": {
+     "skills": 0,
+     "share": 0.0,
+     "what": "description too short to tell skills apart (under 40 characters)"
+    },
+    "SB007": {
+     "skills": 0,
+     "share": 0.0,
+     "what": "links to a file that isn't in the skill"
+    },
+    "SB008": {
+     "skills": 1,
+     "share": 0.1667,
+     "what": "SKILL.md longer than 500 lines"
+    },
+    "SB009": {
+     "skills": 4,
+     "share": 0.6667,
+     "what": "body longer than about 5000 tokens"
+    },
+    "SB010": {
+     "skills": 0,
+     "share": 0.0,
+     "what": "contains an absolute path from someone's computer"
+    },
+    "SB011": {
+     "skills": 0,
+     "share": 0.0,
+     "what": "description nearly the same as another skill's in this collection"
+    },
+    "SB012": {
+     "skills": 0,
+     "share": 0.0,
+     "what": "two skills in this collection have the same name"
+    }
+   },
+   "body_tokens_median": 6301
+  },
+  "sickn33/agentic-awesome-skills": {
+   "commit": "c7653760",
+   "skills": 3978,
+   "with_errors": 116,
+   "with_any_finding": 2932,
+   "by_rule": {
+    "SB001": {
+     "skills": 0,
+     "share": 0.0,
+     "what": "frontmatter missing or unreadable"
+    },
+    "SB002": {
+     "skills": 1,
+     "share": 0.0003,
+     "what": "name breaks the spec (lowercase letters, digits, single hyphens, at most 64 characters)"
+    },
+    "SB003": {
+     "skills": 0,
+     "share": 0.0,
+     "what": "name doesn't match the skill's folder"
+    },
+    "SB004": {
+     "skills": 0,
+     "share": 0.0,
+     "what": "description missing, or longer than 1024 characters"
+    },
+    "SB005": {
+     "skills": 2840,
+     "share": 0.7139,
+     "what": "description doesn't say when to use the skill"
+    },
+    "SB006": {
+     "skills": 64,
+     "share": 0.0161,
+     "what": "description too short to tell skills apart (under 40 characters)"
+    },
+    "SB007": {
+     "skills": 115,
+     "share": 0.0289,
+     "what": "links to a file that isn't in the skill"
+    },
+    "SB008": {
+     "skills": 0,
+     "share": 0.0,
+     "what": "SKILL.md longer than 500 lines"
+    },
+    "SB009": {
+     "skills": 151,
+     "share": 0.038,
+     "what": "body longer than about 5000 tokens"
+    },
+    "SB010": {
+     "skills": 20,
+     "share": 0.005,
+     "what": "contains an absolute path from someone's computer"
+    },
+    "SB011": {
+     "skills": 31,
+     "share": 0.0078,
+     "what": "description nearly the same as another skill's in this collection"
+    },
+    "SB012": {
+     "skills": 0,
+     "share": 0.0,
+     "what": "two skills in this collection have the same name"
+    }
+   },
+   "body_tokens_median": 1641
+  }
+ }
+}
