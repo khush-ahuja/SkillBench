@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "skillbench"
+version = "0.1.0"
+description = "Check agent skills (SKILL.md) for problems, and measure whether they get picked and whether they help"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = ["pyyaml", "scikit-learn"]
+
+[project.optional-dependencies]
+bench = ["httpx", "evalgate @ git+https://github.com/khush-ahuja/EvalGate"]
+dev = ["pytest", "ruff", "httpx"]
+
+[project.scripts]
+skillbench = "skillbench.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["skillbench*"]
+
+[tool.ruff]
+line-length = 120
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
