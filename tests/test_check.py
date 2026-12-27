@@ -112,3 +112,10 @@ def test_other_ways_of_saying_not_bundled(make):
         d = make(f"n{abs(hash(note))}", "name: x\ndescription: Ships one file. Use when testing unbundled references.",
                  note + "\n\nSee reference/playbook.md.\n")
         assert [f.rule for f in check_skill(load_skill(d / "SKILL.md")) if f.rule == "SB007"] == []
+
+
+def test_links_inside_code_samples_are_examples(make):
+    body = ("Offer to add this to the README:\n\n   ```markdown\n   ![card](./card.svg)\n   ```\n\n"
+            "~~~\n| [0001](0001-use-nextjs.md) |\n~~~\n\nSee [guide](references/guide.md).\n")
+    d = make("examples", "name: examples\ndescription: Shows examples. Use when testing code samples.", body)
+    assert [f.message for f in check_skill(load_skill(d / "SKILL.md")) if f.rule == "SB007"] == ["references/guide.md"]
