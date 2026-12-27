@@ -76,8 +76,22 @@ def _local_refs(body: str) -> set[str]:
     external = {r for r in refs if re.search(r"<[\w-]+>/" + re.escape(r), body) or re.search(
         r"(?im)^.*" + re.escape(r) + r".*\b(not (bundled|included|shipped)|external prerequisite)", body) or re.search(
         r"(?im)^.*\b(not (bundled|included|shipped)|external prerequisite).*" + re.escape(r), body)
-        or _other_skill(r, body)}
+        or _other_skill(r, body) or r.startswith(_unbundled_folders(body))}
     return refs - external
+
+
+def _unbundled_folders(body: str) -> tuple[str, ...]:
+    """Folders the skill says it deliberately doesn't ship, e.g. "all `reference/` paths below are upstream
+    prerequisites, not bundled". Returns a tuple for str.startswith; empty tuple matches nothing."""
+    note = r"not (bundled|included|shipped)|contains only this file|upstream prerequisites?"
+    folders = []
+    for sentence in re.split(r"(?<=[.!?])\s", body):
+        if re.search(note, sentence, re.I):
+            folders += re.findall(r"`([\w.-]+/)", sentence)  # `reference/`, `reference/*`, `reference/<x>.md`
+            kinds = r"\b(references?|scripts|assets|templates|examples)\s+(?:files|guides|folder)"
+            for word in re.findall(kinds, sentence, re.I):
+                folders.append(word.lower() + "/")
+    return tuple(folders) or ("\0",)
 
 
 def _other_skill(ref: str, body: str) -> bool:
