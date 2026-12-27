@@ -85,3 +85,13 @@ def test_cli_exit_codes_and_json(make, tmp_path, capsys):
     report = json.loads(capsys.readouterr().out)
     assert report["summary"]["skills"] == 3 and report["summary"]["with_errors"] == 1
     assert main(["check", str(tmp_path / "nothing")]) == 2
+
+
+def test_files_of_another_skill_are_not_missing(make):
+    body = ("If the spec has quotas, load the `rate-limits` skill, and run its `scripts/check.py`.\n\n"
+            "Read the Kane CLI skill's `references/testrun.md` first.\n\n"
+            "Delegate to the `slo` skill. That skill owns the templates (`references/t.md`).\n\n"
+            "Read this skill's `references/own.md`.\n")
+    d = make("caller", "name: caller\ndescription: Calls other skills. Use when testing cross-skill links.", body)
+    found = [f.message for f in check_skill(load_skill(d / "SKILL.md")) if f.rule == "SB007"]
+    assert found == ["references/own.md"]
