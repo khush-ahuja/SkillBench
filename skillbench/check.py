@@ -75,8 +75,22 @@ def _local_refs(body: str) -> set[str]:
     # files the skill itself says live elsewhere or are not shipped
     external = {r for r in refs if re.search(r"<[\w-]+>/" + re.escape(r), body) or re.search(
         r"(?im)^.*" + re.escape(r) + r".*\b(not (bundled|included|shipped)|external prerequisite)", body) or re.search(
-        r"(?im)^.*\b(not (bundled|included|shipped)|external prerequisite).*" + re.escape(r), body)}
+        r"(?im)^.*\b(not (bundled|included|shipped)|external prerequisite).*" + re.escape(r), body)
+        or _other_skill(r, body)}
     return refs - external
+
+
+def _other_skill(ref: str, body: str) -> bool:
+    """True when the text says the file belongs to another skill, e.g. "load the x skill and run its scripts/y.py"
+    or "the x skill's references/z.md". Those files live in that skill's folder, not this one."""
+    named = r"(?<!\bthis )(?<!\bthe )(?<!\ba )(?<!\byour )(?<!\beach )(?<!\bsame )(?<!\bcurrent )"
+    owner = named + r"\bskill(?:'s|\u2019s)\s|" + named + r"\bskill\b[^.]{0,120}?\bits\s|\bthat skill\b"
+    for para in re.split(r"\n\s*\n", body):
+        for sentence in re.split(r"(?<=[.!?])\s", para):
+            pos = sentence.find(ref)
+            if pos > 0 and re.search(owner, sentence[:pos], re.I):
+                return True
+    return False
 
 
 def check_skill(skill: Skill) -> list[Finding]:
