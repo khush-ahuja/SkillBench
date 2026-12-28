@@ -31,7 +31,34 @@ The full output is in [`results/check_corpus.json`](results/check_corpus.json).
 
 ### Selection and task results
 
-Being run on a single GPU; the numbers will be published here.
+Qwen2.5-3B-Instruct served with vLLM on one T4, 3 runs each, temperature 0.7. Full numbers: [`results/summary.json`](results/summary.json).
+
+**Picking the right skill.** 300 skills from the largest collection, each shown beside its 9 most similar look-alikes (names and descriptions only, order shuffled), 900 choices in all.
+
+| | Right skill chosen |
+|---|---|
+| All choices | **77.2%** (695 of 900) |
+| Description says when to use it | 78.5% (n = 246) |
+| Description doesn't | 76.8% (n = 654) |
+| Nearest look-alike very similar (≥ 0.5) | 70.6% (n = 51) |
+| Target listed in places 1–5 of 10 | 84.0% (388 of 462) |
+| Target listed in places 6–10 of 10 | 70.1% (307 of 438) |
+
+- **Where a skill sat in the list mattered more than how it was described.** Listed in the first five places, the right skill was chosen 84.0% of the time; in the last five, 70.1%.
+- **Saying "when to use" made no measurable difference here** (78.5% vs 76.8%, well within noise). The checker's SB005 rule still follows the specification, but this run gives no evidence that the missing "when" costs a 3B model its pick.
+- Near-duplicate descriptions were picked wrongly more often (70.6% right), but only 51 choices fell in that bin.
+
+**Do popular skills help with coding tasks?** All 257 MBPP sanitized test tasks, the model's code run against every test, with and without three widely used coding skills in the system prompt:
+
+| Skill in the prompt | Prompt size | Tasks solved | vs no skill (95% CI) | Tasks better / worse |
+|---|---|---|---|---|
+| none | 276 chars | 63.3% | | |
+| `andrej-karpathy` | 3,791 chars | 62.4% | −0.9 pts (−4.3 to +2.5) | 38 / 39 |
+| `clean-code` | 5,208 chars | 61.6% | −1.7 pts (−5.1 to +1.8) | 36 / 46 |
+| `test-driven-development` | 9,737 chars | 60.7% | −2.6 pts (−6.2 to +1.0) | 38 / 53 |
+
+- **None of the three helped.** Every skill scored slightly below no skill; none of the differences is significant (EvalGate, paired by task, sign test p = 0.14 to 1.0). The largest, test-driven-development, added 35× the prompt for 2.6 points fewer solved tasks.
+- These are general-purpose coding skills on short, self-contained functions, with a 3B model. A skill that brings knowledge the model lacks (an internal API, a file format) is a different case and isn't measured here.
 
 ## Checks
 
